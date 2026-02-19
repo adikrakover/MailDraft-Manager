@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <title>שליחת טיוטת מייל</title>
+</head>
+<body>
+    <h1>טופס שליחת מייל</h1>
+    <form id="mailForm">
+        <label>נמען (To, ניתן להפריד בפסיקים):</label><br>
+        <input type="text" id="to" name="to"><br><br>
+
+        <label>נושא (Subject):</label><br>
+        <input type="text" id="subject" name="subject"><br><br>
+
+        <label>גוף ההודעה (Body):</label><br>
+        <textarea id="body" name="body" rows="5" cols="30"></textarea><br><br>
+
+        <label>קובץ מצורף:</label><br>
+        <input type="file" id="file" name="file"><br><br>
+
+        <button type="submit">שלח</button>
+    </form>
+
+    <script>
+        const form = document.getElementById('mailForm');
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const to = document.getElementById('to').value;
+            const subject = document.getElementById('subject').value;
+            const body = document.getElementById('body').value;
+            const fileInput = document.getElementById('file');
+            const file = fileInput.files[0];
+
+            const formData = new FormData();
+            formData.append('to', to);
+            formData.append('subject', subject);
+            formData.append('body', body);
+            if (file) formData.append('file', file);
+
+            const res = await fetch('/submit', {
+                method: 'POST',
+                body: formData
+            });
+
+            if (res.ok) alert('המשימה נשלחה בהצלחה ל-Agent!');
+            else alert('שגיאה בשליחת המשימה');
+        });
+    </script>
+</body>
+</html>
